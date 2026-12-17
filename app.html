@@ -294,6 +294,7 @@ label.upbtn{border:2px solid #f3dcd1;border-radius:12px;box-shadow:0 3px 0 #f3dc
 .pill span{border-color:#f0dcd2}.sw span{background:#e8d9d1}
 .tag{border-radius:99px}
 #toast{border-radius:14px}
+.rbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 16px;padding:10px 14px;background:rgba(255,255,255,.7);border:2px dashed #f3d6c9;border-radius:14px;font-size:13px;font-weight:600;color:#7a5a4e}.rbar select{width:auto}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"><\/script>')</script>
@@ -411,7 +412,7 @@ async function listView(silent){
   const pkm={};lp.forEach(r=>pkm[r.line_id]=Number(r.qty_picked)||0);
   const ag={};tl.forEach(l=>{const o=ag[l.transfer_id]=ag[l.transfer_id]||{r:0,p:0,n:0,d:0,x:0},g=pkm[l.id]||0;o.r+=l.qty_requested;o.x+=Math.max(0,g-l.qty_requested);o.p+=l.status=='done'?l.qty_requested:Math.min(g,l.qty_requested);o.n++;if(l.status=='done'||l.status=='short'||g>=l.qty_requested)o.d++});
   const grp=t=>{const a=ag[t.id];return t.status=='cancelled'?'cancelled':t.status=='done'||(a&&a.n&&a.d>=a.n)?'done':'open'};
-  $('#main').innerHTML=head('التحويلات','متابعة التحويلات وتوزيعها على العمال · بيتحدّث تلقائيًا')+`<div class="acts">${[['open','الشغالة'],['done','اللي خلصت'],['cancelled','الملغية']].map(([k,n])=>`<button class="${(S.f||'open')==k?'p':'g'}" onclick="S.f='${k}';listView(true)">${n} (${data.filter(t=>grp(t)==k).length})</button>`).join('')}<input id="q" value="${esc(S.q||'')}" oninput="filt()" placeholder="بحث برقم التحويل أو المخزن" style="flex:1;min-width:180px">${rangeSel(S.days,'setDays',[[30,'آخر 30 يوم'],[90,'آخر 3 شهور'],[365,'آخر سنة'],[0,'الكل']])}</div><div class="card wrap"><table><tr><th>الرقم</th><th>من ← إلى</th><th>التاريخ</th><th>الأسطر</th><th>التقدم</th><th>الحالة</th><th></th></tr>
+  $('#main').innerHTML=head('التحويلات','متابعة التحويلات وتوزيعها على العمال · بيتحدّث تلقائيًا')+`<div class="acts">${[['open','الشغالة'],['done','اللي خلصت'],['cancelled','الملغية']].map(([k,n])=>`<button class="${(S.f||'open')==k?'p':'g'}" onclick="S.f='${k}';listView(true)">${n} (${data.filter(t=>grp(t)==k).length})</button>`).join('')}<input id="q" value="${esc(S.q||'')}" oninput="filt()" placeholder="بحث برقم التحويل أو المخزن" style="flex:1;min-width:180px">${rangeSel(S.days,'setDays',[[30,'آخر 30 يوم'],[90,'آخر 3 شهور'],[365,'آخر سنة'],[0,'الكل']])}</div>${can('reports')?`<div class="rbar"><span>📊 تقرير Excel عن شغل</span><select onchange="S.repd=+this.value">${[[0,'النهارده'],[1,'امبارح'],[7,'آخر 7 أيام'],[30,'آخر 30 يوم']].map(([k,n])=>`<option value="${k}" ${k==(S.repd||0)?'selected':''}>${n}</option>`).join('')}</select><button class="g" onclick="quickReport(this)">تنزيل التقرير</button></div>`:''}<div class="card wrap"><table><tr><th>الرقم</th><th>من ← إلى</th><th>التاريخ</th><th>الأسطر</th><th>التقدم</th><th>الحالة</th><th></th></tr>
   ${data.filter(t=>grp(t)==(S.f||'open')).map(t=>{const a=ag[t.id]||{r:0,p:0},pc=t.status=='done'?100:a.r?Math.min(100,Math.round(a.p/a.r*100)):0;return `<tr class="click" data-s="${esc((t.ref_no+' '+wcode(t.from_warehouse_id)+' '+wcode(t.to_warehouse_id)).toLowerCase())}" onclick="openT('${t.id}')"><td>${esc(t.ref_no)}</td><td>${wcode(t.from_warehouse_id)} ← ${wcode(t.to_warehouse_id)}</td><td>${t.transfer_date}</td><td>${t.transfer_lines[0]?.count??0}</td><td><span class="bar"><i style="width:${pc}%"></i></span>${pc}%</td><td>${grp(t)=='done'&&t.status!='done'?'<span class="tag done">تم التحضير</span>':`<span class="tag ${t.status}">${ST[t.status]}</span>`}${a.x?` <span class="tag extra" title="العمال سحبوا أكتر من المطلوب">زيادة <bdi dir="ltr">+${a.x}</bdi></span>`:''}</td><td>${isSuper()?`<button class="g bad" onclick="event.stopPropagation();delT('${t.id}',this.dataset.r)" data-r="${esc(t.ref_no)}">مسح</button>`:''}</td></tr>`}).join('')||'<tr><td colspan=7 class="empty">مفيش تحويلات في القسم ده.</td></tr>'}
   </table></div>`;
   filt();
@@ -1069,6 +1070,27 @@ async function perfView(day,silent){
     ${rows.map(o=>`<tr><td>${live(o)?'<span class="live" title="سحب في آخر 10 دقايق"></span>':''}${esc(pname(o.id))}</td><td><b>${o.pcs}</b></td><td style="width:22%"><div class="hbar"><i style="width:${o.pcs/mx*100}%"></i></div></td><td>${o.lines.size}</td><td>${o.trs.size}</td><td>${rate(o)||'—'}</td>${c.m?`<td>${o.pcs?Math.round(o.scan/o.pcs*100)+'%':'—'}</td>`:''}<td>${tm(o.first)}</td><td>${tm(o.last)}</td><td>${o.left?o.left+' قطعة <span class="muted">('+o.leftL+' سطر)</span>':'<span class="ok">مفيش</span>'}</td></tr>`).join('')||`<tr><td colspan=${c.m?10:9} class="empty">مفيش سحب في الفترة دي.</td></tr>`}</table></div>
     <p class="muted">قطعة/ساعة = القطع ÷ الوقت من أول سحب لآخر سحب.${c.m?' «بالسكان» = نسبة القطع اللي اتسحبت بالباركود مش بالإيد.':''}</p>`;
   }catch(e){if(S.tab=='perf')$('#pbox').innerHTML=`<div class="card bad">${esc(e.message||e)}</div>`}
+}
+
+/* التقرير من صفحة التحويلات: بيحسب أرقام الفترة من غير صفحة أداء العمال */
+async function buildRep(d0){
+  await loadAllP();const c=await evCols();
+  if(!c.t)throw new Error('مش لاقي عمود الوقت في جدول pick_events');
+  const today=new Date(new Date().toDateString()).getTime();
+  const from=d0==0?today:d0==1?today-DAY:today-(d0-1)*DAY,to=d0==1?today:Date.now()+DAY;
+  const ev=await all((a,b)=>db.from('pick_events').select(`picked_by,qty,line_id,transfer_id,${c.t}${c.m?','+c.m:''}`).gte(c.t,new Date(from).toISOString()).lt(c.t,new Date(to).toISOString()).order(c.t).range(a,b));
+  const W={},w=id=>W[id]=W[id]||{id,pcs:0,lines:new Set(),trs:new Set(),first:null,last:null,scan:0,man:0,left:0,leftL:0};
+  ev.forEach(e=>{if(!e.picked_by)return;const o=w(e.picked_by),t=new Date(e[c.t]).getTime();o.pcs+=e.qty;o.lines.add(e.line_id);o.trs.add(e.transfer_id);o.first=o.first==null?t:Math.min(o.first,t);o.last=o.last==null?t:Math.max(o.last,t);if(c.m)(e[c.m]=='scan'?o.scan+=e.qty:o.man+=e.qty)});
+  const open=await all((a,b)=>db.from('transfer_lines').select('id,assigned_to,qty_requested,status,transfer_id,transfers!inner(status)').in('transfers.status',['published','in_progress']).not('assigned_to','is',null).not('status','in','(done,short)').order('id').range(a,b));
+  const pk={},ot=[...new Set(open.map(l=>l.transfer_id))];
+  for(let i=0;i<ot.length;i+=50)(await all((a,b)=>db.from('line_progress').select('line_id,qty_picked').in('transfer_id',ot.slice(i,i+50)).order('line_id').range(a,b))).forEach(x=>pk[x.line_id]=Number(x.qty_picked)||0);
+  open.forEach(l=>{const r=l.qty_requested-(pk[l.id]||0);if(r>0){const o=w(l.assigned_to);o.left+=r;o.leftL++}});
+  S.rep={d0,from,to,rows:Object.values(W).sort((a,b)=>b.pcs-a.pcs||b.left-a.left),c,tids:[...new Set(ev.map(e=>e.transfer_id))]};
+}
+async function quickReport(b){
+  const t=b.textContent;b.disabled=true;b.textContent='جاري التجهيز...';
+  try{await buildRep(S.repd||0);b.disabled=false;await dayReport(b)}catch(e){toast(e.message||String(e),1)}
+  b.disabled=false;b.textContent=t;
 }
 
 /* ---------- التقرير (Excel) للفترة المختارة في أداء العمال ---------- */
