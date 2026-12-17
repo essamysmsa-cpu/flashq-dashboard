@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>تحضير التحويلات</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f4f5f7;font-family:Tahoma,Arial,sans-serif;color:#6b7280}
+.s{width:26px;height:26px;border:3px solid #e3e5e9;border-top-color:#d8402b;border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}</style></head>
+<body><svg width="54" height="62" viewBox="0 0 72 82"><path fill="#f0a41a" d="M34 4.5C49 6 59 17 59 30c0 17-19 31-27 48C24 61 5 47 5 30 5 16 18 4 34 4.5Z"/><path fill="#d8402b" d="M34 4.5C18 4 5 16 5 30c0 17 19 31 27 48 2-14 6-22 12-30 6-8 6-17 2-25-3-8-8-14-12-18.5Z"/><circle cx="29" cy="30" r="10.5" fill="#fff"/></svg><div class="s"></div>
+<script>
+(async()=>{
+  const SRC='https://zvhrcxfdukuddzrakzet.supabase.co/storage/v1/object/public/app/worker.html',MARK='<!--FQ-WORKER-->',CK='fq:code:worker',BK='fq:boot:worker';
+  const local=()=>location.replace('app.html'+location.search+location.hash);
+  /* المرة اللي فاتت النسخة اللي من النت ما اشتغلتش؟ ارجع للي جوه وامسح المحفوظ */
+  if(localStorage.getItem(BK)){localStorage.removeItem(BK);localStorage.removeItem(CK);return local()}
+  let code=null,cached=localStorage.getItem(CK);
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),cached?2500:6000);
+    const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(t);
+    if(r.ok){const x=await r.text();if(x.includes(MARK)){code=x;try{localStorage.setItem(CK,x)}catch(e){}}}
+    else if(r.status==400||r.status==404){localStorage.removeItem(CK);cached=null}   /* الملف اتمسح: ارجع للنسخة الأصلية */
+  }catch(e){}
+  code=code||cached;
+  if(!code)return local();
+  localStorage.setItem(BK,'1');            /* الصفحة بتمسحه أول ما تشتغل */
+  setTimeout(()=>{if(localStorage.getItem(BK))location.reload()},8000);   /* النسخة ما اشتغلتش خلال 8 ثواني: افتح الأصلية */
+  document.open();document.write(code);document.close();
+})();
+</script></body></html>
