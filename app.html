@@ -237,6 +237,23 @@ label{font-size:12px;font-weight:500;color:#475467;margin-bottom:6px}
 .lc{border-top:0;box-shadow:0 24px 48px -24px rgba(16,24,40,.35);border:1px solid var(--line)}
 #toast{border-radius:10px;box-shadow:0 12px 28px -8px rgba(0,0,0,.35);font-weight:500;padding:11px 20px}
 @media(max-width:860px){.app{grid-template-columns:1fr}.side{overflow:visible}.brand{border:0;padding:0}nav .sec{display:none}nav button{white-space:nowrap}nav button.on:before{display:none}.side .user{border:0;padding:0;margin:0 auto 0 0}.side .sign{display:none}main{padding:18px 14px}.foot{padding:8px 14px 16px}}
+
+/* صفحة الدخول (شكل جديد) */
+.lg2w{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;position:relative;background:linear-gradient(135deg,#ffe9e2,#fff3d6 35%,#e3f4ee 68%,#e3ecff) fixed;overflow:hidden}
+.lg2w::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27380%27%20height%3D%27280%27%20viewBox%3D%270%200%20380%20280%27%20fill%3D%27none%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.38%27%3E%3Cg%20stroke%3D%27%23d8402b%27%20transform%3D%27translate%2824%2026%29%27%3E%3Cpath%20d%3D%27M0%2014%2026%200l26%2014v30L26%2058%200%2044z%27%2F%3E%3Cpath%20d%3D%27M0%2014l26%2014%2026-14M26%2028v30%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23f0a41a%27%20transform%3D%27translate%28200%20160%29%27%3E%3Cpath%20d%3D%27M0%2014%2026%200l26%2014v30L26%2058%200%2044z%27%2F%3E%3Cpath%20d%3D%27M0%2014l26%2014%2026-14M26%2028v30%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%233b6ea5%27%20transform%3D%27translate%28130%2034%29%27%3E%3Crect%20width%3D%2770%27%20height%3D%2726%27%20rx%3D%273%27%2F%3E%3Cpath%20d%3D%27M0%2026h70v8H0zM10%2034v10M60%2034v10M35%2034v10%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%231fa88f%27%20transform%3D%27translate%28268%2044%29%27%3E%3Crect%20y%3D%278%27%20width%3D%2746%27%20height%3D%2728%27%2F%3E%3Cpath%20d%3D%27M46%2016h16l10%2012v8H46%27%2F%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2740%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2740%27%20r%3D%276%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%238c6bd8%27%20transform%3D%27translate%2826%20168%29%27%3E%3Cpath%20d%3D%27M0%200v60M56%200v60M0%2020h56M0%2040h56%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23e6b800%27%20transform%3D%27translate%28316%20186%29%27%3E%3Cpath%20d%3D%27M12%2034C4%2022%200%2016%200%2011a12%2012%200%200%201%2024%200c0%205-4%2011-12%2023z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2711%27%20r%3D%274%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23ec6f9a%27%20transform%3D%27translate%28120%20200%29%27%3E%3Cpath%20d%3D%27M0%200h30v36H0zM0%2012h30M10%200v12%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");pointer-events:none}
+.lg2{position:relative;width:100%;max-width:400px;background:linear-gradient(180deg,#fff,#fffaf6);border:4px solid #fff;border-radius:28px;padding:30px 28px 22px;text-align:center;box-shadow:0 10px 0 #ffd9c9,0 24px 44px #d8402b26}
+.lg2 .ico{font-size:44px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 6px 4px #0002)}.lg2 .ico span{display:inline-block;animation:lgbob 2.2s ease-in-out infinite}.lg2 .ico span+span{animation-delay:.45s;margin-right:10px}
+.lg2 .ico svg{width:46px;height:52px;vertical-align:bottom}
+@keyframes lgbob{50%{transform:translateY(-8px)}}
+.lg2 h1{margin:6px 0 0;font-size:32px;line-height:1.25;font-weight:800}.lg2 h1 .a{color:#1f2f46}.lg2 h1 .b{color:#d8402b;font-weight:400}
+.lg2 .bar{height:4px;width:72px;margin:12px auto;border-radius:4px;background:linear-gradient(90deg,#f0a41a,#d8402b)}
+.lg2 .tm{margin:0 0 20px;font-size:14px;color:#6b7280}
+.lg2 input{display:block;width:100%;height:auto;font-size:17px;padding:13px 16px;margin:0 0 12px;border:3px solid #ffd9c9;border-radius:16px;background:#fff7f3;outline:0;box-shadow:inset 0 3px 0 #ffe9e0;text-align:right;font-family:inherit}
+.lg2 input::placeholder{color:#a8a29e}.lg2 input:focus{border-color:#f0a41a;background:#fff}
+.lg2 .err:empty{display:none}.lg2 .err{margin:0 0 12px;padding:9px 12px;border-radius:12px;background:#fde4e1;color:#b42318;font-size:14px;font-weight:700}
+.lg2 .btn3d{width:100%;padding:14px;font-size:18px;font-weight:800;color:#fff;border:0;border-radius:16px;background:linear-gradient(180deg,#ffb347,#e8532f);box-shadow:0 6px 0 #b93a22,0 12px 18px #b93a2255;cursor:pointer;transition:.08s;font-family:inherit}
+.lg2 .btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 #b93a22}.lg2 .btn3d:disabled{opacity:.7;cursor:wait}
+.lg2 .sign{margin:18px 0 0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"><\/script>')</script>
@@ -275,21 +292,12 @@ async function boot(){
   try{await init(session.user)}catch(e){await db.auth.signOut();loginView();$('#lerr').textContent=e.message}
 }
 function loginView(){
-  $('#app').innerHTML=`<div class="lw"><div class="lform"><div class="lc"><svg><use href="#logo"/></svg><h2>تحويلات المخازن</h2><p>سجّل دخولك لإدارة التحويلات</p>
-  <input id="em" placeholder="اسم المستخدم أو الإيميل" dir="ltr" autocapitalize="none" autocomplete="username" spellcheck="false"><input id="pw" type="password" placeholder="الباسورد" dir="ltr" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">
-  <p id="lerr" class="bad"></p><button id="lbtn" class="p" style="width:100%" onclick="login()">دخول</button>${SIGN}</div></div>
-  <div class="lart"><svg class="art" viewBox="0 0 600 420" role="img" aria-label="رفوف مخزن وشاحنة شحن"><rect y="360" width="600" height="60" fill="#cfdae7"/>
-<g stroke="#243447" stroke-width="4" stroke-linecap="round" fill="none"><path d="M40 360V78M250 360V78M40 150H250M40 240H250M40 330H250"/></g>
-<g stroke="#243447" stroke-width="2.5" stroke-linejoin="round">
-<rect x="50" y="108" width="46" height="42" fill="#f0a41a"/><rect x="102" y="120" width="40" height="30" fill="#d8402b"/><rect x="148" y="104" width="54" height="46" fill="#ffd24a"/><rect x="208" y="124" width="34" height="26" fill="#d8402b"/>
-<rect x="56" y="198" width="50" height="42" fill="#d8402b"/><rect x="112" y="214" width="34" height="26" fill="#f0a41a"/><rect x="152" y="194" width="46" height="46" fill="#ffd24a"/><rect x="204" y="208" width="38" height="32" fill="#f0a41a"/>
-<rect x="50" y="294" width="56" height="36" fill="#ffd24a"/><rect x="112" y="284" width="44" height="46" fill="#d8402b"/><rect x="162" y="300" width="38" height="30" fill="#f0a41a"/><rect x="206" y="290" width="36" height="40" fill="#ffd24a"/>
-<rect x="288" y="346" width="90" height="14" fill="#b07a2a"/><rect x="294" y="302" width="76" height="44" fill="#f0a41a"/><rect x="300" y="262" width="62" height="40" fill="#d8402b"/><rect x="306" y="226" width="50" height="36" fill="#ffd24a"/>
-<rect x="400" y="250" width="132" height="102" rx="4" fill="#fff"/><rect x="400" y="300" width="132" height="14" fill="#d8402b" stroke="none"/>
-<path d="M532 282h34l22 30v40h-56z" fill="#f0a41a"/><path d="M542 290h20l12 18h-32z" fill="#e8f1fb"/>
-<circle cx="440" cy="360" r="18" fill="#243447"/><circle cx="440" cy="360" r="7" fill="#cfd6df"/><circle cx="560" cy="360" r="18" fill="#243447"/><circle cx="560" cy="360" r="7" fill="#cfd6df"/></g>
-<path d="M250 112C320 30 400 40 466 112" fill="none" stroke="#d8402b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-<use href="#logo" x="462" y="104" width="46" height="52"/><path d="M485 166V242" fill="none" stroke="#d8402b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/></svg><h3>تحضير التحويلات بين المخازن</h3><p>من الرف للشحنة، كل صنف في مكانه</p>${SIGN.replace('class="sign"','class="sign big"')}</div></div>`;
+  $('#app').innerHTML=`<div class="lg2w"><div class="lg2"><div class="ico"><span>📦</span><span>🚚</span></div>
+  <h1><span class="a">تحويلات</span> <span class="b">المخازن</span></h1><div class="bar"></div><div class="tm">سجّل دخولك لإدارة التحويلات</div>
+  <input id="em" placeholder="اسم المستخدم" autocapitalize="none" autocomplete="off" spellcheck="false" dir="auto" onkeydown="if(event.key=='Enter')$('#pw').focus()">
+  <input id="pw" type="password" placeholder="الباسورد" dir="auto" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">
+  <p id="lerr" class="err"></p><button id="lbtn" class="btn3d" onclick="login()">دخول</button>${SIGN}</div></div>`;
+  setTimeout(()=>{const e=$('#em');if(e)e.focus()},50);
 }
 const errMsg=e=>{const m=e.message||String(e);
   if(/Invalid login/i.test(m))return 'اسم المستخدم أو الباسورد غلط';
