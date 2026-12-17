@@ -221,6 +221,26 @@ body{background:#eef0f4}
 .btn.big:active{transform:translateY(4px);box-shadow:0 1px 0 #b93a22}
 .loc .rt{white-space:nowrap}
 #app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
+/* القايمة والشريط العلوي (شكل جديد) */
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27380%27%20height%3D%27280%27%20viewBox%3D%270%200%20380%20280%27%20fill%3D%27none%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.14%27%3E%3Cg%20stroke%3D%27%23d8402b%27%20transform%3D%27translate%2824%2026%29%27%3E%3Cpath%20d%3D%27M0%2014%2026%200l26%2014v30L26%2058%200%2044z%27%2F%3E%3Cpath%20d%3D%27M0%2014l26%2014%2026-14M26%2028v30%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23f0a41a%27%20transform%3D%27translate%28200%20160%29%27%3E%3Cpath%20d%3D%27M0%2014%2026%200l26%2014v30L26%2058%200%2044z%27%2F%3E%3Cpath%20d%3D%27M0%2014l26%2014%2026-14M26%2028v30%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%233b6ea5%27%20transform%3D%27translate%28130%2034%29%27%3E%3Crect%20width%3D%2770%27%20height%3D%2726%27%20rx%3D%273%27%2F%3E%3Cpath%20d%3D%27M0%2026h70v8H0zM10%2034v10M60%2034v10M35%2034v10%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%231fa88f%27%20transform%3D%27translate%28268%2044%29%27%3E%3Crect%20y%3D%278%27%20width%3D%2746%27%20height%3D%2728%27%2F%3E%3Cpath%20d%3D%27M46%2016h16l10%2012v8H46%27%2F%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2740%27%20r%3D%276%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2740%27%20r%3D%276%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%238c6bd8%27%20transform%3D%27translate%2826%20168%29%27%3E%3Cpath%20d%3D%27M0%200v60M56%200v60M0%2020h56M0%2040h56%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23e6b800%27%20transform%3D%27translate%28316%20186%29%27%3E%3Cpath%20d%3D%27M12%2034C4%2022%200%2016%200%2011a12%2012%200%200%201%2024%200c0%205-4%2011-12%2023z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2711%27%20r%3D%274%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23ec6f9a%27%20transform%3D%27translate%28120%20200%29%27%3E%3Cpath%20d%3D%27M0%200h30v36H0zM0%2012h30M10%200v12%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") fixed,linear-gradient(135deg,#fff0e8,#fff8e4 40%,#eef8f3 75%,#eef2ff) fixed}
+.top{background:linear-gradient(160deg,#1f2f46,#2c4262);border-radius:0 0 22px 22px;border-bottom:0;border-image:none;box-shadow:0 10px 24px -12px rgba(31,47,70,.7)}
+.top small{color:#c3cede}.top small i{color:#ffd24a;font-size:15px}
+.top a{border-color:rgba(255,255,255,.25);color:#fff}
+.bar{background:rgba(255,255,255,.14);height:8px}
+.scan{background:transparent;border-bottom:0;padding:14px 14px 4px}
+.scan input{border:2px solid #ffd9c9;border-radius:16px;background:#fff}
+.scan .btn{background:#fff;border:2px solid #ffd9c9;color:#1f2f46;border-radius:16px;box-shadow:0 4px 0 #ffd9c9}
+.scan .btn:active{transform:translateY(3px);box-shadow:none}
+.tabs button{border:2px solid #f3dcd1;border-radius:14px;color:#6b5a52;font-weight:700;box-shadow:0 3px 0 #f3dcd1}
+.tabs button.on{background:linear-gradient(180deg,#ffb347,#e8532f);border-color:transparent;color:#fff;box-shadow:0 4px 0 #b93a22,0 8px 14px rgba(185,58,34,.22)}
+.grp{color:#7a5a4e}.grp .wc{background:#1f2f46}
+.it{border:0;border-inline-start:6px solid var(--red);border-radius:20px;box-shadow:0 4px 0 #ffe4d9,0 10px 22px rgba(216,64,43,.07);padding:14px 16px 13px}
+.it .t{font-weight:700;color:#1f2f46}
+.it .q{display:flex;flex-direction:column;align-items:center;min-width:64px;margin-inline-start:10px;line-height:1.1}
+.it .q small{font-size:11px;color:var(--mut)}.it .q b{font-size:28px;color:#d8402b;font-weight:800}.it .q b.okn{color:var(--ok)}
+.it .mp{height:6px;background:#f6e9e2}
+.card{border:0;border-radius:20px;box-shadow:0 4px 0 #ffe4d9,0 10px 22px rgba(216,64,43,.06)}
 </style>
 </head>
 <body>
@@ -385,7 +405,7 @@ async function flushQ(){
 setInterval(flushQ,15000);
 function shell(inner,back){
   const req=LINES.reduce((s,l)=>s+l.qty_requested,0),pk=LINES.reduce((s,l)=>s+(l.status=='done'?l.qty_requested:Math.min(picked(l),l.qty_requested)),0);
-  return `<div class="top"><div class="r"><div><b>${esc(ME.full_name)}</b><small><i>${pk}</i> من ${req} قطعة</small><span id="pqb" class="pqb" ${PQ.length?'':'style="display:none"'}>⏳ ${PQ.length} مستنية النت</span></div><span style="display:flex;gap:6px">${back?'<a onclick="listView()">رجوع للقايمة</a>':'<a onclick="load()">تحديث</a><a onclick="logout()">خروج</a>'}</span></div><div class="bar"><i style="width:${req?pk/req*100:0}%"></i></div></div>${inner}`;
+  return `<div class="top"><div class="r"><div><b>${esc(ME.full_name)}</b><small>اتحضّر <i>${pk}</i> من ${req} قطعة${req?' · <span dir="ltr">'+Math.round(pk/req*100)+'%</span>':''}</small><span id="pqb" class="pqb" ${PQ.length?'':'style="display:none"'}>⏳ ${PQ.length} مستنية النت</span></div><span style="display:flex;gap:6px">${back?'<a onclick="listView()">رجوع للقايمة</a>':'<a onclick="load()">تحديث</a><a onclick="logout()">خروج</a>'}</span></div><div class="bar"><i style="width:${req?pk/req*100:0}%"></i></div></div>${inner}`;
 }
 function listView(){
   CUR=null;
@@ -400,7 +420,7 @@ function listView(){
     const t=ls[0].transfers;
     h+=`<div class="grp">${esc(k)}<b><span class="wc">${esc(WH[t.from_warehouse_id]||'?')}</span><span class="ar"></span><span class="wc">${esc(WH[t.to_warehouse_id]||'?')}</span></b></div>`;
     ls.forEach(l=>{const ex=isExtra(l),done=isDoneL(l),pc=done?100:Math.min(100,Math.round(picked(l)/l.qty_requested*100));
-      h+=`<button class="it ${done&&!ex?'done':''} ${ex?'extra':''} ${l.status=='short'?'short':''}" onclick="openLine('${l.id}')"><span class="q"><b>${picked(l)}</b>/${l.qty_requested}</span>
+      h+=`<button class="it ${done&&!ex?'done':''} ${ex?'extra':''} ${l.status=='short'?'short':''}" onclick="openLine('${l.id}')"><span class="q">${done?`<b class="okn">✓</b><small>${picked(l)} من ${l.qty_requested}</small>`:`<small>باقي</small><b>${Math.max(l.qty_requested-picked(l),0)}</b><small>${picked(l)} من ${l.qty_requested}</small>`}</span>
       ${l.priority?'<span class="bd pri">أولوية</span>':''}${l.is_frozen?'<span class="bd frz">مجمّد</span>':''}${ex?'<span class="bd xt">زيادة +'+(picked(l)-l.qty_requested)+'</span>':''}${l.status=='short'?'<span class="bd sh">ناقص</span>':''}
       <div class="t">${esc(l.products?.title)}</div><div class="m">${esc(l.products?.sku)} · ${esc(l.products?.vendor)}</div><i class="mp"><s style="width:${pc}%"></s></i></button>`});
   });
