@@ -402,7 +402,12 @@ async function listView(silent){
   if(S.days===undefined)S.days=30;
   /* التحويلات المفتوحة بتظهر دايمًا، والمقفولة حسب الفترة المختارة عشان الصفحة متتقلش مع الوقت */
   let tq=db.from('transfers').select('*,transfer_lines(count)').order('created_at',{ascending:false});
-  if(S.days)tq=tq.or('status.in.(draft,published,in_progress),created_at.gte.'+sinceISO(S.days));
+  if(![ 't','y',7,30].includes(S.days))S.days=30;
+  { /* النهارده وامبارح باليوم نفسه، والأسبوع والشهر من أول يومهم */
+    const d0=new Date(new Date().toDateString()),iso=x=>new Date(x).toISOString(),day=864e5;
+    const rng=S.days=='t'?'created_at.gte.'+iso(d0):S.days=='y'?'and(created_at.gte.'+iso(d0-day)+',created_at.lt.'+iso(d0)+')':'created_at.gte.'+iso(d0-(S.days-1)*day);
+    tq=tq.or('status.in.(draft,published,in_progress),'+rng);
+  }
   const{data,error}=await tq;
   if(error)return toast(error.message,1);
   const oid=data.filter(t=>['draft','published','in_progress'].includes(t.status)).map(t=>t.id);let lp=[];
@@ -412,14 +417,14 @@ async function listView(silent){
   const pkm={};lp.forEach(r=>pkm[r.line_id]=Number(r.qty_picked)||0);
   const ag={};tl.forEach(l=>{const o=ag[l.transfer_id]=ag[l.transfer_id]||{r:0,p:0,n:0,d:0,x:0},g=pkm[l.id]||0;o.r+=l.qty_requested;o.x+=Math.max(0,g-l.qty_requested);o.p+=l.status=='done'?l.qty_requested:Math.min(g,l.qty_requested);o.n++;if(l.status=='done'||l.status=='short'||g>=l.qty_requested)o.d++});
   const grp=t=>{const a=ag[t.id];return t.status=='cancelled'?'cancelled':t.status=='done'||(a&&a.n&&a.d>=a.n)?'done':'open'};
-  $('#main').innerHTML=head('التحويلات','متابعة التحويلات وتوزيعها على العمال · بيتحدّث تلقائيًا')+`<div class="acts">${[['open','الشغالة'],['done','اللي خلصت'],['cancelled','الملغية']].map(([k,n])=>`<button class="${(S.f||'open')==k?'p':'g'}" onclick="S.f='${k}';listView(true)">${n} (${data.filter(t=>grp(t)==k).length})</button>`).join('')}<input id="q" value="${esc(S.q||'')}" oninput="filt()" placeholder="بحث برقم التحويل أو المخزن" style="flex:1;min-width:180px">${rangeSel(S.days,'setDays',[[30,'آخر 30 يوم'],[90,'آخر 3 شهور'],[365,'آخر سنة'],[0,'الكل']])}</div>${can('reports')?`<div class="rbar"><span>📊 تقرير Excel عن شغل</span><select onchange="S.repd=+this.value">${[[0,'النهارده'],[1,'امبارح'],[7,'آخر 7 أيام'],[30,'آخر 30 يوم']].map(([k,n])=>`<option value="${k}" ${k==(S.repd||0)?'selected':''}>${n}</option>`).join('')}</select><button class="g" onclick="quickReport(this)">تنزيل التقرير</button></div>`:''}<div class="card wrap"><table><tr><th>الرقم</th><th>من ← إلى</th><th>التاريخ</th><th>الأسطر</th><th>التقدم</th><th>الحالة</th><th></th></tr>
+  $('#main').innerHTML=head('التحويلات','متابعة التحويلات وتوزيعها على العمال · بيتحدّث تلقائيًا')+`<div class="acts">${[['open','الشغالة'],['done','اللي خلصت'],['cancelled','الملغية']].map(([k,n])=>`<button class="${(S.f||'open')==k?'p':'g'}" onclick="S.f='${k}';listView(true)">${n} (${data.filter(t=>grp(t)==k).length})</button>`).join('')}<input id="q" value="${esc(S.q||'')}" oninput="filt()" placeholder="بحث برقم التحويل أو المخزن" style="flex:1;min-width:180px">${`<select onchange="setDays(this.value)">${[['t','النهارده'],['y','امبارح'],[7,'آخر أسبوع'],[30,'آخر شهر']].map(([k,n])=>`<option value="${k}" ${k==S.days?'selected':''}>${n}</option>`).join('')}</select>`}</div>${can('reports')?`<div class="rbar"><span>📊 تقرير Excel عن شغل</span><select onchange="S.repd=+this.value">${[[0,'النهارده'],[1,'امبارح'],[7,'آخر 7 أيام'],[30,'آخر 30 يوم']].map(([k,n])=>`<option value="${k}" ${k==(S.repd||0)?'selected':''}>${n}</option>`).join('')}</select><button class="g" onclick="quickReport(this)">تنزيل التقرير</button></div>`:''}<div class="card wrap"><table><tr><th>الرقم</th><th>من ← إلى</th><th>التاريخ</th><th>الأسطر</th><th>التقدم</th><th>الحالة</th><th></th></tr>
   ${data.filter(t=>grp(t)==(S.f||'open')).map(t=>{const a=ag[t.id]||{r:0,p:0},pc=t.status=='done'?100:a.r?Math.min(100,Math.round(a.p/a.r*100)):0;return `<tr class="click" data-s="${esc((t.ref_no+' '+wcode(t.from_warehouse_id)+' '+wcode(t.to_warehouse_id)).toLowerCase())}" onclick="openT('${t.id}')"><td>${esc(t.ref_no)}</td><td>${wcode(t.from_warehouse_id)} ← ${wcode(t.to_warehouse_id)}</td><td>${t.transfer_date}</td><td>${t.transfer_lines[0]?.count??0}</td><td><span class="bar"><i style="width:${pc}%"></i></span>${pc}%</td><td>${grp(t)=='done'&&t.status!='done'?'<span class="tag done">تم التحضير</span>':`<span class="tag ${t.status}">${ST[t.status]}</span>`}${a.x?` <span class="tag extra" title="العمال سحبوا أكتر من المطلوب">زيادة <bdi dir="ltr">+${a.x}</bdi></span>`:''}</td><td>${isSuper()?`<button class="g bad" onclick="event.stopPropagation();delT('${t.id}',this.dataset.r)" data-r="${esc(t.ref_no)}">مسح</button>`:''}</td></tr>`}).join('')||'<tr><td colspan=7 class="empty">مفيش تحويلات في القسم ده.</td></tr>'}
   </table></div>`;
   filt();
   if(silent)SC().scrollTo(0,y);else if(S.restoreY!=null){SC().scrollTo(0,S.restoreY);S.restoreY=null}
 }
 
-function setDays(v){S.days=v;listView()}
+function setDays(v){S.days=/^\d+$/.test(v)?+v:v;listView()}
 /* ---------- تفاصيل التحويل والتوزيع ---------- */
 const isDone=(l,pk)=>l.status=='done'||l.status=='short'||(pk[l.id]||0)>=l.qty_requested;
 const xOf=(l,pk)=>Math.max(0,(Number(pk[l.id])||0)-l.qty_requested);
